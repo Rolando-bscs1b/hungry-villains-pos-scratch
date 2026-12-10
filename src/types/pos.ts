@@ -1,0 +1,11 @@
+export type Role = 'admin' | 'cashier';
+export type Payment = 'cash' | 'gcash' | 'maya' | 'card';
+export type Profile = { id: string; display_name: string; role: Role; is_active: boolean };
+export type Product = { id: string; name: string; category: string; variant: string; price_minor: number; price_quote: string; stock: number; low_stock: number; active: boolean; updated_at: string };
+export type CartLine = { product: Product; quantity: number };
+export type Order = { clientId: string; owner: string; lines: CartLine[]; discount: number; payment: Payment; paid: number; total: number; reportedAt: string; offline: boolean; error?: string };
+export type SaleItem = { id: string; product_name: string; variant: string; quantity: number; unit_price_minor: number; line_total_minor: number };
+export type Sale = { id: string; receipt_number: number; cashier_name: string; recorded_at: string; client_reported_at: string|null; subtotal_minor: number; discount_percent: number; discount_minor: number; total_minor: number; payment_method: Payment; paid_minor: number; change_minor: number; flags: string[]; offline: boolean; review_status: 'clear'|'pending'|'approved'; review_note: string|null; sale_items: SaleItem[] };
+export type SaleResult = { id: string; receipt_number: number; total_minor: number; review_status: Sale['review_status']; flags: string[] };
+export type AuditEntry = { id: string; action: string; created_at: string; details: Record<string,unknown> };
+export type Cache = { products: Product[]; updatedAt: number };
